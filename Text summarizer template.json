@@ -1,0 +1,128 @@
+{
+  "name": "Babylon - Research & Summarise (Template)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "https://en.wikipedia.org/wiki/Cars_(film)",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        64
+      ],
+      "id": "d67b0433-220d-4a0c-a413-1507619b892a",
+      "webhookId": "5a70b0a1-82be-407a-b68e-55fc11eaaadb"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Set Topic",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        48,
+        64
+      ],
+      "id": "3195bf4e-1b32-454d-9464-b371247a7fab"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "name": "Research (Search API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        288,
+        64
+      ],
+      "id": "bbf891ec-2b09-423b-a870-da58e4663410"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Build Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        512,
+        64
+      ],
+      "id": "853e4842-73df-4f28-b40d-c990e8a55a66"
+    },
+    {
+      "parameters": {},
+      "name": "Summarise (OpenAI)",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 4,
+      "position": [
+        752,
+        64
+      ],
+      "id": "e93f5847-4bf8-406a-86f8-a68756d16168",
+      "credentials": {}
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Topic": {
+      "main": [
+        [
+          {
+            "node": "Research (Search API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research (Search API)": {
+      "main": [
+        [
+          {
+            "node": "Build Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "aa060d24-7377-470b-83bf-56061b126380",
+  "meta": {
+    "instanceId": "593d12c2c31c117478f9e3a570019240182b8c0957487143e227d770e35548a2"
+  },
+  "id": "zomRfze4Sph45WFgGEXi6",
+  "tags": []
+}
